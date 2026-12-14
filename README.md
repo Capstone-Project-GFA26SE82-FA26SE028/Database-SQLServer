@@ -138,4 +138,19 @@ Các cập nhật bổ sung so với đợt 2026-11-28:
 
 Đã chạy thử trực tiếp cả 7 file khởi tạo trên SQL Server LocalDB cô lập (không tác động database hiện có) và đối chiếu metadata catalog (`tables`, `columns`, kiểu dữ liệu, nullability, `DEFAULT`, `PK`, `FK`, `UNIQUE`, `CHECK`, `INDEX`): khớp 100% với luồng khởi tạo `docker/sql/init.sh` của `backend`.
 
+## Dữ liệu mẫu đầy đủ (`seeddata.sql`) — 2026-12-14
+
+Bổ sung file `seeddata.sql` (UTF-8 BOM, chạy trực tiếp được trên cả SSMS và `sqlcmd`) gộp đầy đủ toàn bộ dữ liệu demo nhà hàng **Sen Việt** (ngày dữ liệu `2026-12-14`) từ `backend/docker/sql/seed/*.sql` (`dev` @ `05bafd0`) theo đúng thứ tự nạp của `seed.sh`, kèm kiểm tra toàn vẹn chéo database từ `VerifyDemo.sql` ở cuối file.
+
+- **Cách chạy**:
+  1. Chạy đủ 7 file khởi tạo database (`IdentityDb.sql`, `RestaurantDb.sql`, `InventoryDb.sql`, `CatalogDb.sql`, `OrderingDb.sql`, `CustomerDb.sql`, `BillingDb.sql`).
+  2. Chạy `seeddata.sql` một lần duy nhất (SSMS hoặc `sqlcmd -S <server> -b -r1 -i seeddata.sql`). Khi thành công sẽ in `Demo SQL invariants passed.`.
+- **Quy mô dữ liệu đã kiểm thử thực tế trên SQL Server LocalDB cô lập**: tổng **8.314 dòng** trên 80/101 bảng (khớp 100% `demo-manifest.json`), gồm 8 vai trò, 20 tài khoản, 1 nhà hàng (`Sen Việt`), 3 khu vực, 10 bàn kèm QR, 12 lịch đặt bàn, 159 phiên bàn, 12 nguyên liệu với 1.286 bút toán kho FIFO, 5 danh mục, 14 món ăn & công thức, 3 trạm bếp với 7 phân công đầu bếp, 175 đơn hàng (521 món), 158 hóa đơn (474 dòng hóa đơn), 10 khách hàng tích điểm và 79 lượt đánh giá.
+- **Tài khoản demo mặc định** (mật khẩu chung: `123`):
+  - Quản trị / Quản lý: `admin` (`admin@sen-viet.test`), `manager` (`manager@sen-viet.test`), `platform-admin` (`platform-admin@sen-viet.test`)
+  - Phục vụ / Thu ngân / Thủ kho: `waiter1`, `waiter2`, `cashier1`, `cashier2`, `inventory`
+  - Bếp (nhiều đầu bếp theo trạm): `kitchen_hot`, `kitchen_hot2`, `kitchen_hot3`, `kitchen_bar`, `kitchen_bar2`, `kitchen_cold1`, `kitchen_cold2`
+  - Khách hàng: `cust_1` (`an.nguyen@gmail.com`) đến `cust_5` (`em.hoang@gmail.com`)
+
+
 
